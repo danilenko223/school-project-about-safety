@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Цифровая безопасность</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f5f0e8;
+      color: #3b2f20;
+      font-family: Arial, sans-serif;
+    }
+
+    /* шапка */
+    header {
+      background-color: #ede3d0;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 2px solid #c4a882;
+    }
+
+    header h1 {
+      font-size: 32px;
+      color: #6b4c2a;
+    }
+
+    header p {
+      color: #8a7060;
+      margin-top: 8px;
+    }
+
+    /* навигация */
+    nav {
+      background-color: #e8dcc8;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 14px;
+    }
+
+    nav a {
+      color: #5a3e28;
+      text-decoration: none;
+      font-size: 15px;
+      background-color: #d4b896;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 2px solid #c4a882;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #c4a882;
+      color: #3b2610;
+    }
+
+    /* секции */
+    section {
+      padding: 50px 60px;
+    }
+
+    section h2 {
+      font-size: 26px;
+      color: #6b4c2a;
+      margin-bottom: 20px;
+    }
+
+    /* карточки угроз */
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #ede3d0;
+      border: 1px solid #c4a882;
+      border-radius: 8px;
+      padding: 20px;
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+    }
+
+    .card-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: #6b4c2a;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #7a6050;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* советы */
+    .tips {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tip {
+      background-color: #ede3d0;
+      border-left: 4px solid #c4a882;
+      padding: 14px 18px;
+      border-radius: 0 4px 4px 0;
+      font-size: 15px;
+      color: #5a3e28;
+      line-height: 1.6;
+    }
+
+    /* таблица */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th {
+      background-color: #c4a882;
+      color: #3b2610;
+      padding: 12px;
+      text-align: left;
+    }
+
+    #th1 {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    #th3 {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #d4b896;
+      color: #5a3e28;
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background-color: #ede3d0;
+    }
+
+    /* форма */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 400px;
+    }
+
+    form input, form textarea {
+      background-color: #ede3d0;
+      border: 1px solid #c4a882;
+      border-radius: 6px;
+      padding: 12px;
+      color: #3b2f20;
+      font-size: 14px;
+      outline: none;
+    }
+
+    form input:focus, form textarea:focus {
+      border-color: #8a6040;
+    }
+
+    textarea{
+      resize: vertical;
+    }
+
+    form button {
+      background-color: #c4a882;
+      color: #3b2610;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #b09070;
+    }
+
+    /* подвал */
+    footer {
+      background-color: #ede3d0;
+      text-align: center;
+      padding: 20px;
+      color: #8a7060;
+      font-size: 13px;
+      border-top: 1px solid #c4a882;
+    }
+
+    /* разделитель между секциями */
+    .divider {
+      border: none;
+      border-top: 1px solid #d4b896;
+    }
+
+    #mainn {
+      text-align: center;
+      background-color: #e8dcc8;
+      border-top: 10px solid #e8dcc8;
+      font-weight: bold;
+      font-size: 20px;
+      color: #6b4c2a;
+      padding: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- шапка -->
+  <header>
+    <h1>Цифровая безопасность</h1>
+    <p>Узнай как защитить себя в интернете</p>
+  </header>
+
+  <p id="mainn">Основные части:</p>
+
+  <!-- навигация -->
+  <nav>
+    <a href="#threats">Угрозы</a>
+    <a href="#tips">Советы</a>
+    <a href="#compare">Сравнение</a>
+    <a href="#contact">Контакт</a>
+  </nav>
+
+  <!-- угрозы -->
+  <section id="threats">
+    <h2>Основные угрозы в интернете</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">🎣</div>
+        <h3>Фишинг</h3>
+        <p>Мошенники создают поддельные сайты и письма, чтобы украсть твои логины и пароли.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🦠</div>
+        <h3>Вирусы</h3>
+        <p>Вредоносные программы, которые попадают на устройство и крадут данные или ломают систему.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔑</div>
+        <h3>Слабые пароли</h3>
+        <p>Пароль «12345» взламывается за секунду. Простые пароли — главная уязвимость большинства людей.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h3>Публичный Wi-Fi</h3>
+        <p>В кафе или торговом центре твой трафик могут перехватить. Не заходи в банк через общественный Wi-Fi.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎭</div>
+        <h3>Социальная инженерия</h3>
+        <p>Мошенники притворяются техподдержкой или другом, чтобы выманить пароль или деньги.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- советы -->
+  <section id="tips">
+    <h2>Как защитить себя — 5 правил</h2>
+    <div class="tips">
+      <div class="tip"><strong>Используй сложные пароли.</strong> Минимум 12 символов, буквы, цифры и знаки. Разные пароли на каждом сайте.</div>
+      <div class="tip"><strong>Включи двухфакторную аутентификацию (2FA).</strong> Даже если пароль украдут — без телефона не войдут.</div>
+      <div class="tip"><strong>Не переходи по подозрительным ссылкам.</strong> Перед кликом посмотри на адрес ссылки — он должен совпадать с сайтом.</div>
+      <div class="tip"><strong>Обновляй приложения и систему.</strong> Обновления закрывают дыры в безопасности.</div>
+      <div class="tip"><strong>Не доверяй незнакомцам в сети.</strong> Никогда не отправляй личные данные, фото и деньги людям, которых не знаешь лично.</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- таблица сравнения -->
+  <section id="compare">
+    <h2>Сравнение — безопасно или нет?</h2>
+    <table>
+      <tr>
+        <th id="th1">Действие</th>
+        <th id="th2">Безопасно ли?</th>
+        <th id="th3">Почему</th>
+      </tr>
+      <tr>
+        <td>Один пароль на все сайты</td>
+        <td>Нет</td>
+        <td>Взломают один — взломают все</td>
+      </tr>
+      <tr>
+        <td>2FA через приложение</td>
+        <td>Да</td>
+        <td>Дополнительный уровень защиты</td>
+      </tr>
+      <tr>
+        <td>Открытый Wi-Fi без VPN</td>
+        <td>Нет</td>
+        <td>Трафик легко перехватить</td>
+      </tr>
+      <tr>
+        <td>HTTPS-сайты</td>
+        <td>Да</td>
+        <td>Данные передаются зашифрованно</td>
+      </tr>
+      <tr>
+        <td>Скачивать программы с торрентов</td>
+        <td>Нет</td>
+        <td>Часто содержат вирусы и трояны</td>
+      </tr>
+      <tr>
+        <td>Менеджер паролей</td>
+        <td>Да</td>
+        <td>Хранит и генерирует сложные пароли</td>
+      </tr>
+    </table>
+  </section>
+
+  <hr class="divider">
+
+  <!-- контакт -->
+  <section id="contact">
+    <h2>Есть вопросы? Напиши нам</h2>
+    <form>
+      <input type="text" placeholder="Твоё имя">
+      <input type="email" placeholder="Email">
+      <textarea rows="4" placeholder="Твой вопрос:"></textarea>
+      <button type="submit">Отправить</button>
+    </form>
+  </section>
+
+  <!-- подвал -->
+  <footer>
+    
+  </footer>
+
+</body>
+</html>
